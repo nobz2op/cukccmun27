@@ -86,6 +86,7 @@ export function CommitteeDetail() {
             style={committee.portfolioStyle}
             flags={committee.portfolioFlags}
             images={committee.portfolioImages}
+            statuses={committee.portfolioStatuses}
           />
         )}
       </div>

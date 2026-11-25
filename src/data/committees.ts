@@ -5,6 +5,8 @@ export type PortfolioFlag = {
   isoCode?: string
 }
 
+export type PortfolioStatus = 'allotted' | 'payment-due'
+
 export type Committee = {
   slug: string
   name: string
@@ -17,6 +19,7 @@ export type Committee = {
   portfolios?: string[]
   portfolioFlags?: Record<string, PortfolioFlag>
   portfolioImages?: Record<string, string>
+  portfolioStatuses?: Record<string, PortfolioStatus>
 }
 
 const ungaPortfolios = [
@@ -28,6 +31,8 @@ const ungaPortfolios = [
   'Kingdom of Belgium',
   'Republic of Poland',
   'Kingdom of Sweden',
+  'Finland',
+  'Norway',
   'Republic of Austria',
   'Hellenic Republic',
   'Swiss Confederation',
@@ -100,6 +105,8 @@ const ungaPortfolioFlags: Record<string, PortfolioFlag> = {
   'Kingdom of Belgium': isoFlag('BE', 'kingdom-of-belgium'),
   'Republic of Poland': isoFlag('PL', 'republic-of-poland'),
   'Kingdom of Sweden': isoFlag('SE', 'kingdom-of-sweden'),
+  Finland: isoFlag('FI', 'finland'),
+  Norway: isoFlag('NO', 'norway'),
   'Republic of Austria': isoFlag('AT', 'republic-of-austria'),
   'Hellenic Republic': isoFlag('GR', 'hellenic-republic'),
   'Swiss Confederation': isoFlag('CH', 'swiss-confederation'),
@@ -308,6 +315,20 @@ export const committees: Committee[] = [
     portfolioStyle: 'flag',
     portfolios: ungaPortfolios,
     portfolioFlags: ungaPortfolioFlags,
+    portfolioStatuses: {
+      'African Union': 'allotted',
+      'Association of Southeast Asian Nations': 'allotted',
+      'Kingdom of Sweden': 'allotted',
+      'Republic of Chile': 'allotted',
+      'Republic of Korea': 'allotted',
+      Japan: 'allotted',
+      'Federative Republic of Brazil': 'allotted',
+      'Republic of Peru': 'allotted',
+      Norway: 'allotted',
+      Canada: 'allotted',
+      Finland: 'payment-due',
+      'Republic of India': 'payment-due',
+    },
   },
   {
     slug: 'world-leaders-summit',
@@ -322,6 +343,22 @@ export const committees: Committee[] = [
     portfolioStyle: 'character',
     portfolios: worldLeadersPortfolios,
     portfolioImages: worldLeaderPortfolioImages,
+    portfolioStatuses: {
+      'Joseph Stalin': 'allotted',
+      'Indira Gandhi': 'allotted',
+      'Jawaharlal Nehru': 'allotted',
+      'Subhas Chandra Bose': 'allotted',
+      'Barack Obama': 'allotted',
+      'Atal Bihari Vajpayee': 'allotted',
+      'Martin Luther King Jr.': 'allotted',
+      'Mahatma Gandhi': 'payment-due',
+      'Ali Khamenei': 'payment-due',
+      'Mustafa Kemal Atatürk': 'payment-due',
+      'Narendra Modi': 'payment-due',
+      'B. R. Ambedkar': 'payment-due',
+      'Kim Jong Un': 'payment-due',
+      'Adolf Hitler': 'payment-due',
+    },
   },
   {
     slug: 'international-press',

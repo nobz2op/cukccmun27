@@ -4,13 +4,14 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react'
-import type { PortfolioFlag, PortfolioStyle } from '../../data/committees'
+import type { PortfolioFlag, PortfolioStatus, PortfolioStyle } from '../../data/committees'
 
 type PortfolioMatrixProps = {
   portfolios: string[]
   style: PortfolioStyle
   flags?: Record<string, PortfolioFlag>
   images?: Record<string, string>
+  statuses?: Record<string, PortfolioStatus>
   headingId?: string
 }
 
@@ -19,6 +20,7 @@ type PortfolioTileProps = {
   style: PortfolioStyle
   image?: string
   imageType?: 'flag' | 'portrait'
+  status?: PortfolioStatus
   portfolioIndex: number
   isSelected: boolean
   isClone: boolean
@@ -34,6 +36,7 @@ function PortfolioTile({
   style,
   image,
   imageType,
+  status,
   portfolioIndex,
   isSelected,
   isClone,
@@ -110,6 +113,11 @@ function PortfolioTile({
           </span>
           {!hasImage && <span className="portfolio-tile__placeholder">{artworkLabel}</span>}
           <span className="portfolio-tile__name">{name}</span>
+          {status && (
+            <span className={`portfolio-tile__status portfolio-tile__status--${status}`}>
+              {status === 'allotted' ? 'ALLOTTED' : 'PAYMENT DUE'}
+            </span>
+          )}
         </span>
       </button>
     </li>
@@ -121,6 +129,7 @@ function PortfolioMatrix({
   style,
   flags,
   images,
+  statuses,
   headingId = 'portfolio-matrix-title',
 }: PortfolioMatrixProps) {
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -522,6 +531,7 @@ function PortfolioMatrix({
                 style={style}
                 image={image}
                 imageType={imageType}
+                status={statuses?.[name]}
                 portfolioIndex={portfolioIndex}
                 isSelected={portfolioIndex === selectedIndex}
                 isClone={copyIndex !== 1}
