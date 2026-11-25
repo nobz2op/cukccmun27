@@ -352,7 +352,7 @@ export const committees: Committee[] = [
       'Atal Bihari Vajpayee': 'allotted',
       'Martin Luther King Jr.': 'allotted',
       'Mahatma Gandhi': 'payment-due',
-      'Ali Khamenei': 'payment-due',
+      'Ali Khamenei': 'allotted',
       'Mustafa Kemal Atatürk': 'payment-due',
       'Narendra Modi': 'payment-due',
       'B. R. Ambedkar': 'payment-due',

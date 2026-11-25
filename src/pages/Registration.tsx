@@ -294,6 +294,7 @@ function Registration() {
                         style={committee.portfolioStyle}
                         flags={committee.portfolioFlags}
                         images={committee.portfolioImages}
+                        statuses={committee.portfolioStatuses}
                         headingId={`${id}-matrix-title`}
                       />
                     )}
