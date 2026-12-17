@@ -14,7 +14,7 @@ export const registrationForms: RegistrationForm[] = [
   },
   {
     id: 'priority-round',
-    title: "CUKCCMUN'27 FIRST ROUND",
+    title: "CUKCCMUN'27 SECOND ROUND",
     url: 'https://tally.so/embed/zEMvJ0?alignLeft=1&hideTitle=1&dynamicHeight=1',
     iframeTitle: "CUKCCMUN'27 Priority Round registration form",
   },
