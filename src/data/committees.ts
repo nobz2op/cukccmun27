@@ -5,8 +5,6 @@ export type PortfolioFlag = {
   isoCode?: string
 }
 
-export type PortfolioStatus = 'allotted' | 'payment-due'
-
 export type Committee = {
   slug: string
   name: string
@@ -19,7 +17,6 @@ export type Committee = {
   portfolios?: string[]
   portfolioFlags?: Record<string, PortfolioFlag>
   portfolioImages?: Record<string, string>
-  portfolioStatuses?: Record<string, PortfolioStatus>
 }
 
 const ungaPortfolios = [
@@ -63,6 +60,7 @@ const ungaPortfolios = [
   'Islamic Republic of Iran',
   'Kingdom of Saudi Arabia',
   'State of Qatar',
+  'United Arab Emirates',
   'State of Israel',
   'Federal Democratic Republic of Ethiopia',
   'Federal Republic of Nigeria',
@@ -71,6 +69,7 @@ const ungaPortfolios = [
   'Republic of Kenya',
   'Republic of Ghana',
   'Democratic Republic of the Congo',
+  'Republic of Congo',
   'Republic of Rwanda',
   'Kingdom of Morocco',
   'Republic of Senegal',
@@ -140,6 +139,7 @@ const ungaPortfolioFlags: Record<string, PortfolioFlag> = {
   'Islamic Republic of Iran': isoFlag('IR', 'islamic-republic-of-iran'),
   'Kingdom of Saudi Arabia': isoFlag('SA', 'kingdom-of-saudi-arabia'),
   'State of Qatar': isoFlag('QA', 'state-of-qatar'),
+  'United Arab Emirates': isoFlag('AE', 'united-arab-emirates'),
   'State of Israel': isoFlag('IL', 'state-of-israel'),
   'Federal Democratic Republic of Ethiopia': isoFlag(
     'ET',
@@ -151,6 +151,7 @@ const ungaPortfolioFlags: Record<string, PortfolioFlag> = {
   'Republic of Kenya': isoFlag('KE', 'republic-of-kenya'),
   'Republic of Ghana': isoFlag('GH', 'republic-of-ghana'),
   'Democratic Republic of the Congo': isoFlag('CD', 'democratic-republic-of-the-congo'),
+  'Republic of Congo': isoFlag('CG', 'republic-of-congo'),
   'Republic of Rwanda': isoFlag('RW', 'republic-of-rwanda'),
   'Kingdom of Morocco': isoFlag('MA', 'kingdom-of-morocco'),
   'Republic of Senegal': isoFlag('SN', 'republic-of-senegal'),
@@ -315,20 +316,6 @@ export const committees: Committee[] = [
     portfolioStyle: 'flag',
     portfolios: ungaPortfolios,
     portfolioFlags: ungaPortfolioFlags,
-    portfolioStatuses: {
-      'African Union': 'allotted',
-      'Association of Southeast Asian Nations': 'allotted',
-      'Kingdom of Sweden': 'allotted',
-      'Republic of Chile': 'allotted',
-      'Republic of Korea': 'allotted',
-      Japan: 'allotted',
-      'Federative Republic of Brazil': 'allotted',
-      'Republic of Peru': 'allotted',
-      Norway: 'allotted',
-      Canada: 'allotted',
-      Finland: 'payment-due',
-      'Republic of India': 'payment-due',
-    },
   },
   {
     slug: 'world-leaders-summit',
@@ -343,22 +330,6 @@ export const committees: Committee[] = [
     portfolioStyle: 'character',
     portfolios: worldLeadersPortfolios,
     portfolioImages: worldLeaderPortfolioImages,
-    portfolioStatuses: {
-      'Joseph Stalin': 'allotted',
-      'Indira Gandhi': 'allotted',
-      'Jawaharlal Nehru': 'allotted',
-      'Subhas Chandra Bose': 'allotted',
-      'Barack Obama': 'allotted',
-      'Atal Bihari Vajpayee': 'allotted',
-      'Martin Luther King Jr.': 'allotted',
-      'Mahatma Gandhi': 'payment-due',
-      'Ali Khamenei': 'allotted',
-      'Mustafa Kemal Atatürk': 'payment-due',
-      'Narendra Modi': 'payment-due',
-      'B. R. Ambedkar': 'payment-due',
-      'Kim Jong Un': 'payment-due',
-      'Adolf Hitler': 'payment-due',
-    },
   },
   {
     slug: 'international-press',

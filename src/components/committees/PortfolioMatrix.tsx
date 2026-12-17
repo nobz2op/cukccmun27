@@ -4,14 +4,15 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from 'react'
-import type { PortfolioFlag, PortfolioStatus, PortfolioStyle } from '../../data/committees'
+import type { PortfolioFlag, PortfolioStyle } from '../../data/committees'
+import { usePortfolioStatus } from '../../services/portfolioStatuses'
 
 type PortfolioMatrixProps = {
   portfolios: string[]
   style: PortfolioStyle
   flags?: Record<string, PortfolioFlag>
   images?: Record<string, string>
-  statuses?: Record<string, PortfolioStatus>
+  committee: string
   headingId?: string
 }
 
@@ -20,7 +21,7 @@ type PortfolioTileProps = {
   style: PortfolioStyle
   image?: string
   imageType?: 'flag' | 'portrait'
-  status?: PortfolioStatus
+  committee: string
   portfolioIndex: number
   isSelected: boolean
   isClone: boolean
@@ -36,7 +37,7 @@ function PortfolioTile({
   style,
   image,
   imageType,
-  status,
+  committee,
   portfolioIndex,
   isSelected,
   isClone,
@@ -44,6 +45,7 @@ function PortfolioTile({
   onSelect,
 }: PortfolioTileProps) {
   const [imageFailed, setImageFailed] = useState(false)
+  const status = usePortfolioStatus(committee, name)
   const artworkLabel = style === 'flag' ? 'Flag artwork pending' : 'Character artwork pending'
   const hasImage = Boolean(image && !imageFailed)
 
@@ -129,7 +131,7 @@ function PortfolioMatrix({
   style,
   flags,
   images,
-  statuses,
+  committee,
   headingId = 'portfolio-matrix-title',
 }: PortfolioMatrixProps) {
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -531,7 +533,7 @@ function PortfolioMatrix({
                 style={style}
                 image={image}
                 imageType={imageType}
-                status={statuses?.[name]}
+                committee={committee}
                 portfolioIndex={portfolioIndex}
                 isSelected={portfolioIndex === selectedIndex}
                 isClone={copyIndex !== 1}
